@@ -11,10 +11,9 @@
             <div class="brand">TAD<span>ART</span></div>
             <div id="projectName">Responsibility Project</div>
             <div class="toolbar">
-                <button id="newFile">+ File</button>
-                <button id="newFolder">+ Folder</button>
-                <button id="rename">Rename</button>
-                <button id="delete" class="danger">Delete</button>
+                <button id="newFile" onclick="new_file()">+ File</button>
+                <button id="rename" onclick="rename_file()">Rename</button>
+                <button id="delete" onclick="delete_file()" class="danger">Delete</button>
                 <button id="open">Open</button>
                 <button id="save">Save</button>
                 <button id="settings">Settings</button>
@@ -27,9 +26,10 @@
         <div class="layout">
             <aside class="explorer">
                 <div class="heading">EXPLORER <span id="fileCount"></span></div>
-                <div class="root">▣ <span id="rootName">TADART PROJECT</span></div>
-                <div id="tree"></div>
-                <div class="help">Select a folder, then use + Folder to create a subfolder. Right-click a folder for a quick subfolder action.</div>
+                <div class="root">▣ <span>TADART PROJECT</span></div>
+                <div id="tree">
+                    <div class="js-files">▣ <span>main.rpsv</span></div>
+                </div>
             </aside>
             <main>
                 <div id="tabs"></div>

@@ -1,11 +1,19 @@
-function exportasweb(){
-    let title = "responsibility";
-    let links = "";
-    let scripts = "";
+const files = ["main.asap"];
+const codes = [""]
+let right_file = 0;
 
-    var rawcode = $("#editor").val();
-    var splited_by_head = rawcode.split("<headres>");
-    var cooked_code_1st = "";
+function exportasweb(num){
+    if(num == undefined){
+        num = right_file;
+    }
+    var title = "responsibility";
+    var links = "";
+    var scripts = "";
+    
+    codes[num] = $("#editor").val();
+    let rawcode = codes[num];
+    let splited_by_head = rawcode.split("<headres>");
+    let cooked_code_1st = "";
     for(var i=0;splited_by_head.length > i;i++){
         if (i % 2 === 0){
             cooked_code_1st = cooked_code_1st + splited_by_head[i];
@@ -61,3 +69,69 @@ function exportasweb(){
     }
     alert(cooked_code_2st);
 }
+
+function reload_files(){
+    $("#tree").html("");
+    $("#tabs").html("");
+    for(var i = 0;i < files.length;i++){
+        if(files[i] != undefined){
+            var file_format = files[i].split(".");
+            if(file_format[i] == "rpsv" || file_format[i] == "js"){
+                $("#tree").append('<div class="js-files" onclick="edit_file(' + i + ')">▣ <span>' + files[i] + '</span></div>');
+            }else if(file_format[i] == "html"){
+                $("#tree").append('<div class="html-files" onclick="edit_file(' + i + ')">▣ <span>' + files[i] + '</span></div>');
+            }else if(file_format[i] == "css"){
+                $("#tree").append('<div class="css-files" onclick="edit_file(' + i + ')">▣ <span>' + files[i] + '</span></div>');
+            }else{
+                $("#tree").append('<div class="other-files" onclick="edit_file(' + i + ')">▣ <span>' + files[i] + '</span></div>');
+            }
+            if(right_file == i){
+                console.log(i);
+                console.log(right_file)
+                $("#tabs").append('<button class="tab active">' + files[i] + '</button>');
+            }else{
+                $("#tabs").append('<button class="tab" onclick="edit_file(' + i + ')">' + files[i] + '</button>');
+            }
+        }
+    }
+}
+function new_file(){
+    var file_name = prompt("enter file name","first.rpsv");
+    var cooked_file_name = file_name + ".";
+    if(cooked_file_name.split('.')[0] == file_name){
+        alert("please enter name correct");
+        new_file();
+    }else{
+        files[files.length] = file_name;
+        codes[files.length] = "";
+        reload_files();
+    }
+}
+
+function edit_file(num){
+    codes[right_file] = $("#editor").val();
+    $("#editor").val(codes[num]);
+    right_file = num;
+    reload_files();
+}
+function rename_file(){
+    var file_name = prompt("enter file name","first.rpsv");
+    var cooked_file_name = file_name + ".";
+    if(cooked_file_name.split('.')[0] == file_name){
+        alert("please enter name correct");
+        new_file();
+    }else{
+        files[right_file] = file_name;
+        reload_files();
+    }
+}
+
+function delete_file(){
+    if(confirm("are you sure you want delete '" + files[right_file] + "'") == 1){
+        files[right_file] = undefined;
+        codes[right_file] = undefined;
+        reload_files();
+    }
+}
+//$("#output").append('<div class="logline ok">Program executed successfully.</div>');
+//$("#output").append('<div class="logline error">Something went wrong.</div>');
