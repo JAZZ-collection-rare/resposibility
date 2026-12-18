@@ -11,14 +11,14 @@
             <div class="brand">TAD<span>ART</span></div>
             <div id="projectName">Responsibility Project</div>
             <div class="toolbar">
-                <button id="newFile" onclick="new_file()">+ File</button>
-                <button id="rename" onclick="rename_file()">Rename</button>
-                <button id="delete" onclick="delete_file()" class="danger">Delete</button>
+                <button id="newFile">+ File</button>
+                <button id="rename">Rename</button>
+                <button id="delete" class="danger">Delete</button>
                 <button id="open">Open</button>
                 <button id="save">Save</button>
                 <button id="settings">Settings</button>
-                <button id="exportRsps">Export .rsps</button>
-                <button id="exportWeb" onclick="exportasweb()">Export web</button>
+                <button id="exportRsps">Export .rpsv</button>
+                <button id="exportWeb">Export web</button>
                 <button id="run" class="primary">▶ Run</button>
                 <button id="stop" disabled>■ Stop</button>
             </div>
@@ -32,7 +32,9 @@
                 </div>
             </aside>
             <main>
-                <div id="tabs"></div>
+                <div id="tabs">
+                    <button class="tab active">main.rpsv</button>
+                </div>
                 <div id="editorPane">
                     <div id="numbers">1</div>
                     <textarea id="editor" spellcheck="false"></textarea>
@@ -80,7 +82,7 @@
                 </div>
             </section>
         </div>
-        <input id="filePicker" type="file" accept=".rsps,.js,.html,.css,.txt" hidden>
+        <input id="filePicker" type="file" accept=".rpsv,.js,.html,.css,.txt" hidden>
         <script src="../../libraries/jq.js"></script>
         <script src="script/app.js"></script>
     </body>
